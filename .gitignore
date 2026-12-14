@@ -1,0 +1,6 @@
+config_local.json
+pix_local.db
+pix_local-backup-*.db
+pix_cmd.log*
+historico-pix-*.csv
+__pycache__/
