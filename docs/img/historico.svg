@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="433" viewBox="0 0 920 433">
+<rect width="920" height="433" rx="14" fill="#0a0c10"/>
+<rect width="920" height="44" rx="14" fill="#161a22"/>
+<circle cx="26" cy="22" r="7" fill="#f87171"/><circle cx="50" cy="22" r="7" fill="#facc15"/><circle cx="74" cy="22" r="7" fill="#4ade80"/>
+<text x="460" y="28" text-anchor="middle" font-family="ui-monospace,Consolas,'DejaVu Sans Mono',monospace" font-size="15" fill="#94a3b8">Pix CMD Pro — histórico</text>
+<text x="30" y="78" font-family="ui-monospace,Consolas,'DejaVu Sans Mono',monospace" font-size="17" fill="#22d3ee" xml:space="preserve">╔══════════════════════════════════════════════════════╗</text>
+<text x="30" y="105" font-family="ui-monospace,Consolas,'DejaVu Sans Mono',monospace" font-size="17" fill="#e5e7eb" font-weight="bold" xml:space="preserve">║  PIX CMD PRO v7.1 — cobranças Pix via LofyPay       ║</text>
+<text x="30" y="132" font-family="ui-monospace,Consolas,'DejaVu Sans Mono',monospace" font-size="17" fill="#4ade80" font-weight="bold" xml:space="preserve">║  PRODUÇÃO REAL — sk_live_, dinheiro de verdade       ║</text>
+<text x="30" y="159" font-family="ui-monospace,Consolas,'DejaVu Sans Mono',monospace" font-size="17" fill="#22d3ee" xml:space="preserve">╚══════════════════════════════════════════════════════╝</text>
+<text x="30" y="186" font-family="ui-monospace,Consolas,'DejaVu Sans Mono',monospace" font-size="17" fill="#e5e7eb" xml:space="preserve"></text>
+<text x="30" y="213" font-family="ui-monospace,Consolas,'DejaVu Sans Mono',monospace" font-size="17" fill="#e5e7eb" font-weight="bold" xml:space="preserve">HISTÓRICO (4 mais recentes)</text>
+<text x="30" y="240" font-family="ui-monospace,Consolas,'DejaVu Sans Mono',monospace" font-size="17" fill="#e5e7eb" xml:space="preserve"></text>
+<text x="30" y="267" font-family="ui-monospace,Consolas,'DejaVu Sans Mono',monospace" font-size="17" fill="#4ade80" xml:space="preserve">[1]      R$ 85,00 · pago       · Maria Silva       · 14/12/2026 09:12</text>
+<text x="30" y="294" font-family="ui-monospace,Consolas,'DejaVu Sans Mono',monospace" font-size="17" fill="#4ade80" xml:space="preserve">[2]      R$ 25,50 · pago       · João Santos       · 14/12/2026 08:47</text>
+<text x="30" y="321" font-family="ui-monospace,Consolas,'DejaVu Sans Mono',monospace" font-size="17" fill="#facc15" xml:space="preserve">[3]     R$ 120,00 · pendente   · Ana Costa         · 14/12/2026 08:31</text>
+<text x="30" y="348" font-family="ui-monospace,Consolas,'DejaVu Sans Mono',monospace" font-size="17" fill="#94a3b8" xml:space="preserve">[4]      R$ 40,00 · expirado   · sem cliente       · 13/12/2026 17:05</text>
+<text x="30" y="375" font-family="ui-monospace,Consolas,'DejaVu Sans Mono',monospace" font-size="17" fill="#e5e7eb" xml:space="preserve"></text>
+<text x="30" y="402" font-family="ui-monospace,Consolas,'DejaVu Sans Mono',monospace" font-size="17" fill="#e5e7eb" xml:space="preserve">Número para abrir a cobrança [0 volta]: </text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="568" viewBox="0 0 920 568">
+<rect width="920" height="568" rx="14" fill="#0a0c10"/>
+<rect width="920" height="44" rx="14" fill="#161a22"/>
+<circle cx="26" cy="22" r="7" fill="#f87171"/><circle cx="50" cy="22" r="7" fill="#facc15"/><circle cx="74" cy="22" r="7" fill="#4ade80"/>
+<text x="460" y="28" text-anchor="middle" font-family="ui-monospace,Consolas,'DejaVu Sans Mono',monospace" font-size="15" fill="#94a3b8">Pix CMD Pro — painel principal</text>
+<text x="30" y="78" font-family="ui-monospace,Consolas,'DejaVu Sans Mono',monospace" font-size="17" fill="#22d3ee" xml:space="preserve">╔══════════════════════════════════════════════════════╗</text>
+<text x="30" y="105" font-family="ui-monospace,Consolas,'DejaVu Sans Mono',monospace" font-size="17" fill="#e5e7eb" font-weight="bold" xml:space="preserve">║  PIX CMD PRO v7.1 — cobranças Pix via LofyPay       ║</text>
+<text x="30" y="132" font-family="ui-monospace,Consolas,'DejaVu Sans Mono',monospace" font-size="17" fill="#4ade80" font-weight="bold" xml:space="preserve">║  PRODUÇÃO REAL — sk_live_, dinheiro de verdade       ║</text>
+<text x="30" y="159" font-family="ui-monospace,Consolas,'DejaVu Sans Mono',monospace" font-size="17" fill="#22d3ee" xml:space="preserve">╚══════════════════════════════════════════════════════╝</text>
+<text x="30" y="186" font-family="ui-monospace,Consolas,'DejaVu Sans Mono',monospace" font-size="17" fill="#e5e7eb" xml:space="preserve"></text>
+<text x="30" y="213" font-family="ui-monospace,Consolas,'DejaVu Sans Mono',monospace" font-size="17" fill="#e5e7eb" font-weight="bold" xml:space="preserve">  Hoje: R$ 190,00   Mês: R$ 1.240,00   Total: R$ 1.240,00</text>
+<text x="30" y="240" font-family="ui-monospace,Consolas,'DejaVu Sans Mono',monospace" font-size="17" fill="#e5e7eb" xml:space="preserve">  Pendentes: 1   LofyPay: online   Última verificação: 09:31:07</text>
+<text x="30" y="267" font-family="ui-monospace,Consolas,'DejaVu Sans Mono',monospace" font-size="17" fill="#94a3b8" xml:space="preserve">  Reconhecimento automático ligado (sem webhook)</text>
+<text x="30" y="294" font-family="ui-monospace,Consolas,'DejaVu Sans Mono',monospace" font-size="17" fill="#e5e7eb" xml:space="preserve"></text>
+<text x="30" y="321" font-family="ui-monospace,Consolas,'DejaVu Sans Mono',monospace" font-size="17" fill="#e5e7eb" xml:space="preserve">  [1] Novo pagamento</text>
+<text x="30" y="348" font-family="ui-monospace,Consolas,'DejaVu Sans Mono',monospace" font-size="17" fill="#e5e7eb" xml:space="preserve">  [2] Histórico</text>
+<text x="30" y="375" font-family="ui-monospace,Consolas,'DejaVu Sans Mono',monospace" font-size="17" fill="#e5e7eb" xml:space="preserve">  [3] Pagamentos pendentes</text>
+<text x="30" y="402" font-family="ui-monospace,Consolas,'DejaVu Sans Mono',monospace" font-size="17" fill="#e5e7eb" xml:space="preserve">  [4] Saldo LofyPay</text>
+<text x="30" y="429" font-family="ui-monospace,Consolas,'DejaVu Sans Mono',monospace" font-size="17" fill="#e5e7eb" xml:space="preserve">  [5] Relatórios e exportação</text>
+<text x="30" y="456" font-family="ui-monospace,Consolas,'DejaVu Sans Mono',monospace" font-size="17" fill="#e5e7eb" xml:space="preserve">  [6] Configurações e chaves da API</text>
+<text x="30" y="483" font-family="ui-monospace,Consolas,'DejaVu Sans Mono',monospace" font-size="17" fill="#e5e7eb" xml:space="preserve">  [0] Sair</text>
+<text x="30" y="510" font-family="ui-monospace,Consolas,'DejaVu Sans Mono',monospace" font-size="17" fill="#e5e7eb" xml:space="preserve"></text>
+<text x="30" y="537" font-family="ui-monospace,Consolas,'DejaVu Sans Mono',monospace" font-size="17" fill="#e5e7eb" xml:space="preserve">Escolha: </text>
+</svg>

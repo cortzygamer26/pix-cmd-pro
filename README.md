@@ -1,73 +1,245 @@
-# Pix CMD Pro (v7.1)
+<div align="center">
 
-Cobranças Pix via LofyPay **100% no terminal** — sem interface web.
-O mesmo programa roda no **PC Windows (CMD)** e no **Android (Termux)**.
+<img src="docs/img/banner.svg" alt="Pix CMD Pro" width="100%">
 
-## Como rodar
+# Pix CMD Pro
 
-- **Windows:** dois cliques em `INICIAR_PIX.bat`
-- **Termux:** `bash iniciar_pix.sh`
-- **Direto:** `python pix_cmd.py`
+**Sistema de cobranças Pix via [LofyPay](https://docs.lofypay.com), rodando 100% no terminal.**
 
-## Menu
+Gere cobranças com QR Code, envie o código copia e cola, reconheça pagamentos
+automaticamente e acompanhe saldo e histórico — sem interface web, sem servidor
+e sem webhook. O mesmo programa roda no **PC Windows (CMD)** e no
+**Android (Termux)**.
 
-```
-[1] Novo pagamento          QR Code na tela + copia e cola
-[2] Histórico               busca por cliente/descrição
-[3] Pagamentos pendentes
-[4] Saldo LofyPay           disponível, bloqueado, a receber
-[5] Relatórios e exportação CSV
-[6] Configurações e chaves da API
-[0] Sair
-```
+![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows-CMD-0078D6?logo=windows&logoColor=white)
+![Android](https://img.shields.io/badge/Android-Termux-3DDC84?logo=android&logoColor=white)
+![Pix](https://img.shields.io/badge/Pix-LofyPay-00BDAE)
+![Versão](https://img.shields.io/badge/vers%C3%A3o-7.1-4ade80)
 
-O painel mostra recebimentos de hoje, do mês, total, pendentes e o
-estado da conexão com a LofyPay.
+</div>
 
-## Reconhecimento automático sem webhook
+> [!WARNING]
+> Com a chave de produção (`sk_live_`), as cobranças movimentam **dinheiro real**.
+> Valide a primeira cobrança com um valor pequeno antes de usar com clientes.
+> **Nunca** envie sua Secret Key por chat, e-mail ou repositório: ela dá acesso
+> total à conta, incluindo saques.
 
-O programa consulta o status das cobranças pendentes na LofyPay a cada
-poucos segundos (respeitando o limite de 30 requisições/minuto) e avisa
-na tela com som — e notificação/vibração no Termux, se o Termux:API
-estiver instalado. A tela **Aguardar pagamento** mostra o tempo ao vivo.
-Para isso o aparelho precisa ficar ligado e com o programa aberto.
+---
 
-## Produção real
+## 📸 Como é o programa
 
-1. Opção **[6] Configurações** → **[1] Adicionar chaves**.
-2. Cole a **Secret Key de produção** (`sk_live_...`). Ela não aparece na
-   tela, fica salva só neste aparelho (`config_local.json`) e o programa
-   testa a chave na hora consultando o saldo.
-3. O topo passa a mostrar **PRODUÇÃO REAL**. Gere a primeira cobrança
-   com um valor pequeno para validar de ponta a ponta.
+<img src="docs/img/painel.svg" alt="Painel principal do Pix CMD Pro" width="820">
 
-Com a chave de teste (`sk_test_...`) roda no sandbox, sem dinheiro real,
-e aparece a opção de simular pagamento. Sem chave, modo demonstração.
+O painel mostra, logo ao abrir: quanto entrou **hoje**, **no mês** e no
+**total**, quantas cobranças estão **pendentes**, se a **conexão com a
+LofyPay** está ativa e o horário da **última verificação automática**.
 
-**Nunca** envie a Secret Key por chat nem coloque no GitHub: ela dá
-acesso total à conta, incluindo saques.
+### Cobrança gerada
 
-## Proteções
+<img src="docs/img/cobranca.svg" alt="Cobrança Pix com QR Code no terminal" width="820">
 
-- Idempotência: se a internet cair no meio da geração, a retentativa
-  devolve a mesma cobrança — nunca duplica.
-- Assinatura HMAC em toda chamada (anti-replay), conforme a documentação.
-- Aviso se já existir cobrança pendente igual criada há pouco.
-- Confirmação antes de gerar em produção; validação de valor
-  (1.234 = R$ 1.234,00; 25,50 e 25.50 = R$ 25,50), CPF/CNPJ e e-mail.
-- Painel e relatórios só somam o modo atual (teste/demo não entra
-  na produção), com o dia calculado no horário local; o verificador
-  só consulta pendentes do modo da chave configurada.
-- Histórico em SQLite com backup diário; registro em `pix_cmd.log`
+Ao gerar, o **QR Code é desenhado na própria tela do terminal** para o cliente
+escanear, e o **código copia e cola** já sai copiado para a área de
+transferência. Dá para enviar pelo **WhatsApp** direto do menu ou abrir a tela
+**Aguardar pagamento**, que atualiza ao vivo até o Pix cair.
+
+### Histórico e saldo
+
+<img src="docs/img/historico.svg" alt="Histórico de pagamentos" width="820">
+
+<img src="docs/img/saldo.svg" alt="Saldo da conta LofyPay" width="820">
+
+*Imagens com dados de exemplo, geradas a partir das telas reais do programa.
+Nenhum código exibido é pagável.*
+
+---
+
+## ✨ Funções
+
+| Função | O que faz |
+| --- | --- |
+| 💸 **Novo pagamento** | Valor, cliente, CPF/CNPJ, e-mail e descrição opcionais; QR Code + copia e cola |
+| 🔔 **Reconhecimento automático** | Consulta o status na LofyPay a cada poucos segundos, **sem webhook**, e avisa com som (e notificação/vibração no Termux) |
+| 🧾 **Histórico** | Últimas cobranças, busca por cliente/descrição e reabertura de qualquer cobrança |
+| ⏳ **Pendentes** | Cobranças aguardando, com tempo restante de validade |
+| 🏦 **Saldo LofyPay** | Disponível, bloqueado e a receber, direto da API |
+| 📊 **Relatórios** | Hoje, mês, total, ticket médio, contagem por status e **exportação CSV** |
+| ⚙️ **Configurações** | Chaves da API, validade da cobrança e som — tudo pelo menu |
+| 🧪 **Sandbox** | Com chave de teste (`sk_test_`), simula pagamentos sem dinheiro real |
+
+### Proteções contra erro
+
+- **Idempotência:** se a internet cair no meio da geração, a retentativa
+  devolve a *mesma* cobrança — nunca duplica.
+- **Assinatura HMAC** em toda chamada à API (anti-replay), conforme a
+  documentação da LofyPay.
+- **Rate limit respeitado:** as consultas ficam abaixo do limite de
+  30 requisições/minuto por IP, e o programa obedece ao `Retry-After`.
+- **Aviso de duplicidade** se já existir cobrança pendente igual criada há pouco.
+- **Confirmação antes de gerar** em produção e validação de valor
+  (`25,50`, `25.50` e `1.234` são interpretados corretamente), CPF/CNPJ e e-mail.
+- **Backup diário** do histórico e registro em `pix_cmd.log`
   (sem chaves nem códigos copia e cola).
-- Retentativas automáticas em falhas temporárias da API, respeitando
-  o `Retry-After` em caso de limite de requisições.
 
-## Limites honestos
+---
 
-- Se o aparelho desligar ou o programa fechar, o reconhecimento pausa
-  até abrir de novo (as pendentes são retomadas ao abrir).
-- O QR Code no terminal depende da fonte: se deformar, diminua a fonte
-  do CMD/Termux ou use o código copia e cola.
-- A pasta `segno/` desenha o QR Code (licença em `SEGNO-LICENSE.txt`).
-  Não apague.
+## 🚀 Instalação
+
+Pré-requisito: **Python 3.9 ou mais novo**. Nenhuma biblioteca precisa ser
+instalada — a que desenha o QR Code (`segno/`) já vem na pasta.
+
+### Android (Termux)
+
+```bash
+pkg update && pkg install -y git python
+git clone https://github.com/cortzygamer26/project1.git
+cd project1
+bash iniciar_pix.sh
+```
+
+> [!TIP]
+> Tire o Termux da otimização de bateria do Android, para o sistema não
+> encerrar o programa em segundo plano. O atalho já liga o *wake-lock*.
+
+### Windows
+
+```bat
+git clone https://github.com/cortzygamer26/project1.git
+```
+
+Depois, dentro da pasta, dê **dois cliques em `INICIAR_PIX.bat`**.
+Se o Python ainda não estiver instalado, o atalho avisa e indica o download
+(marque *"Add python.exe to PATH"* na instalação).
+
+### Atualizar
+
+```bash
+git pull
+```
+
+Sua chave e seu histórico ficam em arquivos locais ignorados pelo Git,
+então atualizar **não apaga nada**.
+
+---
+
+## 🔑 Configurando a LofyPay
+
+Na primeira abertura, o programa oferece a configuração. Depois, fica na
+opção **[6] Configurações e chaves da API**.
+
+1. No painel da LofyPay, gere a **Secret Key**:
+   - `sk_live_...` → **produção real** (dinheiro de verdade)
+   - `sk_test_...` → **sandbox** (testes, sem dinheiro real)
+2. Cole no programa. A chave **não aparece na tela**, fica salva só no seu
+   aparelho (`config_local.json`) e é **testada na hora** consultando o saldo.
+3. O topo do painel passa a mostrar o modo ativo: **PRODUÇÃO REAL**,
+   **SANDBOX** ou **DEMONSTRAÇÃO** (sem chave, cobranças falsas).
+
+A **Public Key** (`pk_...`) é opcional: o Pix não a utiliza, ela fica apenas
+guardada para usos futuros (ex.: cartão). Se você colar a chave no campo
+errado, o programa avisa.
+
+---
+
+## 🔄 Como o reconhecimento automático funciona (sem webhook)
+
+```mermaid
+sequenceDiagram
+    participant Voce as Você (terminal)
+    participant Pix as Pix CMD Pro
+    participant Lofy as API LofyPay
+    participant Cliente
+    Voce->>Pix: gera cobrança (valor, cliente)
+    Pix->>Lofy: POST /api/v1/gateway
+    Lofy-->>Pix: QR Code + copia e cola
+    Pix-->>Cliente: QR Code na tela / WhatsApp
+    Cliente->>Lofy: paga o Pix no banco
+    loop a cada poucos segundos
+        Pix->>Lofy: POST /api/v1/status
+        Lofy-->>Pix: WAITING_FOR_APPROVAL → PAID_OUT
+    end
+    Pix-->>Voce: 🔔 "R$ 85,00 de Maria Silva: PAGO"
+```
+
+Como o programa roda no seu aparelho, ele **precisa ficar aberto** para
+reconhecer os pagamentos. Se fechar, nada se perde: ao abrir de novo, as
+cobranças pendentes voltam a ser verificadas.
+
+---
+
+## 🗂️ Estrutura do projeto
+
+```text
+pix-cmd/
+├── pix_cmd.py          # o programa inteiro (menu, API, banco, QR Code)
+├── INICIAR_PIX.bat     # atalho de dois cliques no Windows
+├── iniciar_pix.sh      # atalho no Android (Termux, com wake-lock)
+├── segno/              # biblioteca que desenha o QR Code (ver SEGNO-LICENSE.txt)
+├── docs/img/           # imagens deste README
+└── README.md
+```
+
+Arquivos criados **no seu aparelho** ao usar (nunca vão para o GitHub):
+
+| Arquivo | Conteúdo |
+| --- | --- |
+| `config_local.json` | Suas chaves da API e preferências |
+| `pix_local.db` | Histórico de cobranças (SQLite) |
+| `pix_local-backup-*.db` | Backup diário do histórico (últimos 7) |
+| `pix_cmd.log` | Registro de eventos e erros |
+| `historico-pix-*.csv` | Exportações do menu de relatórios |
+
+---
+
+## 🛠️ Problemas comuns
+
+<details>
+<summary><b>O QR Code ficou deformado na tela</b></summary>
+
+Diminua o tamanho da fonte do CMD/Termux (Ctrl + `-` no Windows, gesto de
+pinça no Termux) ou use o código copia e cola, que funciona sempre.
+</details>
+
+<details>
+<summary><b>"Chave não encontrada" ou "chave inválida"</b></summary>
+
+Confira se copiou a **Secret Key** inteira (`sk_live_` ou `sk_test_`), sem
+espaços. Public Key (`pk_`) não serve para o Pix. Use a opção
+**[6] → [2] Testar conexão e chave** para validar.
+</details>
+
+<details>
+<summary><b>O pagamento não foi reconhecido</b></summary>
+
+Confirme que o programa ficou aberto e com internet: o painel mostra
+"LofyPay: online" e o horário da última verificação. Cobranças expiradas
+não podem mais ser pagas — gere uma nova.
+</details>
+
+<details>
+<summary><b>O Termux fecha sozinho</b></summary>
+
+Desative a otimização de bateria para o Termux nas configurações do Android.
+O atalho `iniciar_pix.sh` já ativa o wake-lock ao iniciar.
+</details>
+
+---
+
+## 🧭 Próximos passos
+
+- [ ] Validação da primeira cobrança real
+- [ ] Impressão de comprovante
+- [ ] Acesso fora de casa (nuvem + webhook) como evolução futura
+
+## 📄 Licença
+
+Uso pessoal do autor. A biblioteca `segno/` mantém a própria licença
+(ver `SEGNO-LICENSE.txt`). Integração conforme a
+[documentação oficial da LofyPay](https://docs.lofypay.com).
+
+<div align="center">
+
+Feito para vender sem complicação: **abriu o terminal, gerou, recebeu.** 💸
+
+</div>
