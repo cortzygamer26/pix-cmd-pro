@@ -93,8 +93,8 @@ instalada — a que desenha o QR Code (`segno/`) já vem na pasta.
 
 ```bash
 pkg update && pkg install -y git python
-git clone https://github.com/cortzygamer26/project1.git
-cd project1
+git clone https://github.com/cortzygamer26/pix-cmd-pro.git
+cd pix-cmd-pro
 bash iniciar_pix.sh
 ```
 
@@ -105,7 +105,7 @@ bash iniciar_pix.sh
 ### Windows
 
 ```bat
-git clone https://github.com/cortzygamer26/project1.git
+git clone https://github.com/cortzygamer26/pix-cmd-pro.git
 ```
 
 Depois, dentro da pasta, dê **dois cliques em `INICIAR_PIX.bat`**.
